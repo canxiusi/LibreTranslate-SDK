@@ -1,0 +1,55 @@
+# LibreTranslate SDK 配置示例（YAML 格式）
+
+libretranslate:
+  # LibreTranslate 服务在K8s集群的地址（必填）
+  base-url: http://libretranslate.k8s.cluster:5000
+
+  # API Key（可选，如果服务端需要）
+  # api-key: your-api-key
+
+  # HTTP 超时配置
+  connect-timeout: 5s
+  read-timeout: 20s
+  write-timeout: 20s
+
+  # OkHttp 连接池配置
+  okhttp:
+    max-idle-connections: 50
+    keep-alive-duration: 5m
+
+  # 线程池配置
+  thread-pool:
+    core-pool-size: 4
+    max-pool-size: 8
+    queue-capacity: 200
+    keep-alive-time: 60s
+
+  # 熔断器配置（基于 Resilience4j）
+  circuit-breaker:
+    enabled: true
+    sliding-window-size: 100
+    minimum-number-of-calls: 10
+    failure-rate-threshold: 50
+    slow-call-rate-threshold: 100
+    slow-call-duration-threshold: 3s
+    wait-duration-in-open-state: 10s
+    permitted-number-of-calls-in-half-open-state: 3
+
+  # 重试配置
+  retry:
+    enabled: true
+    max-attempts: 3
+    wait-duration: 100ms
+    exponential-backoff-multiplier: 2.0
+
+  # 限流配置（可选）
+  rate-limiter:
+    enabled: false
+    limit-for-period: 10
+    limit-refresh-period: 1s
+    timeout-duration: 0s
+
+  # 降级配置
+  fallback:
+    enabled: true
+    strategy: original_text  # original_text, empty, custom
